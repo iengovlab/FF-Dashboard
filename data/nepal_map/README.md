@@ -51,9 +51,9 @@ Copies placed here on 2026-11-18, so the scripts rebuild the files exactly witho
 | File | Copied from | Version | MD5 |
 |---|---|---|---|
 | `master_crosswalk_prov_dist_mun.xlsx` | `Nepal_Floods/2_raw/00_crosswalk/` | IEN master crosswalk, file dated 2025-09-05, sheet `Sheet1`, 753 rows | `fef995db37b109211760439a59804bcb` |
-| `sd_geoportal_ward_nameupdated_wgs.geojson` | `Nepal_Floods/2_raw/01_2026-10_scoping_ktm/_source/` | Geoportal download of 2026-10-08 | `52d7d35c3da38482a9ca9680cb44c9f0` |
-| `sd_geoportal_wards.geojson` | `Nepal_Floods/2_raw/01_2026-10_scoping_ktm/_source/` | Geoportal download of 2026-10-08 | `6788b3e93db697cac9d05ab4f23a0c8e` |
+| `sd_geoportal_ward_nameupdated_wgs.geojson` | `Nepal_Floods/2_raw/2026-10_scoping_ktm/_source/` | Geoportal download of 2026-10-08 | `52d7d35c3da38482a9ca9680cb44c9f0` |
+| `sd_geoportal_wards.geojson` | `Nepal_Floods/2_raw/2026-10_scoping_ktm/_source/` | Geoportal download of 2026-10-08 | `6788b3e93db697cac9d05ab4f23a0c8e` |
 
 To use newer Geoportal data, delete the two GeoJSONs and rerun; the script downloads them again. The ward run also writes `nepal_wards_2026_match.csv` and `nepal_wards_2026_checks.csv` here.
 
-The ward file was first made as `01_wards_nepal.gpkg` in the 2026-10 scoping pipeline (`1_do/01_2026-10_scoping_ktm/01_wards_nepal.py`); `nepal_wards_2026.py` is a stand-alone copy of that code. Re-running it on 2026-11-18 gave the same attributes and geometries as that file. On the same day the output was split into the seven province files and given a `province_code` column (= `district_code` // 100); the wards in them are unchanged.
+The ward file was first made as `01_wards_nepal.gpkg` in the 2026-10 scoping pipeline (`1_do/2026-10_scoping_ktm/01_wards_nepal.py`); `nepal_wards_2026.py` is a stand-alone copy of that code. Re-running it on 2026-11-18 gave the same attributes and geometries as that file. On the same day the output was split into the seven province files and given a `province_code` column (= `district_code` // 100); the wards in them are unchanged.

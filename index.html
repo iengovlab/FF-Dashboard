@@ -19,6 +19,88 @@
 <nav id="tabbar" class="tabbar" aria-label="Dashboard sections"></nav>
 <nav id="subtabbar" class="tabbar sub" aria-label="Sub-sections" hidden></nav>
 
+<!-- ===== Tab: Kathmandu Sampling (code: tabs/ktm_sampling.js) ===== -->
+<main class="page" data-page="ktm-sampling" hidden>
+<div class="pagehead">
+  <h2>Kathmandu Valley sampling</h2>
+  <p class="sub">Kathmandu, Lalitpur and Bhaktapur districts, plus Banepa, Dhulikhel and Panauti: BIPAD river monitors and modelled flood depth.</p>
+</div>
+
+<section id="ksLoader" class="loader">
+  <h2>Loading data…</h2>
+  <p id="ksStatus" class="muted" aria-live="polite">This takes a few seconds.</p>
+</section>
+
+<div id="ksApp" hidden>
+<section class="controls" aria-label="Flood layer">
+  <div class="ctl">
+    <label for="ksFType">Flood map</label>
+    <select id="ksFType"></select>
+  </div>
+  <div class="ctl">
+    <label for="ksFRp" id="ksFRpLbl">How rare a flood</label>
+    <select id="ksFRp"></select>
+  </div>
+  <div class="ctl">
+    <label for="ksFOp">Flood layer opacity</label>
+    <input type="range" id="ksFOp" min="0.2" max="1" step="0.05" value="0.8">
+  </div>
+  <details class="limits">
+    <summary>About this data</summary>
+    <p><b>Sources</b></p>
+    <ul>
+      <li>Flood depth: METEOR Nepal flood hazard maps, modelled by Fathom (published 2019-03-06, licence ODbL; maps.meteor-project.org). About 90 m cells, depth in metres from 0.1 m, capped at 5 m. River flooding with and without flood defences, and rainfall (surface-water) flooding, for 1-in-5 to 1-in-1000 year floods. Copied to this site, so no live connection is needed</li>
+      <li>Flood depth: JRC global river flood hazard maps v2.1 (Copernicus EMS / GloFAS, European Commission; Baugh et al. 2024; CC BY 4.0). About 90 m, river flooding without flood defences, 1-in-10 to 1-in-500 year floods, rivers draining at least 500 km²</li>
+      <li>Observed floods: Global Flood Database v1, 2000-2018 (Tellman et al. 2021, Nature). MODIS satellite, 250 m; it misses most short local floods, so no observed flood does not mean no flood risk</li>
+      <li>River monitors: BIPAD portal (bipadportal.gov.np), one snapshot of its station list</li>
+      <li>Ward and palika boundaries: Survey Department, Government of Nepal (National Geoportal), with IEN codes</li>
+      <li>Base maps: OpenStreetMap contributors; satellite imagery: Esri</li>
+    </ul>
+    <p><b>High flood risk</b>: the usual threshold is the 1-in-100 year flood (1% chance a year), as in US FEMA flood zones. A ward's "flooded share" counts the 90 m cells whose centre lies in the ward and whose modelled depth is at least 0.1 m.</p>
+    <p><b>Monitors</b>: placed in a ward by their BIPAD coordinates; active means the last reading was within 48 hours of the snapshot.</p>
+    <p class="maint">For maintainers: built by <code>1_do/1_sampling/00_…</code> to <code>02_…</code>; see <code>data/1_sampling/README.md</code>. Download dates are in <code>2_raw/1_sampling/_source/download_log.csv</code>.</p>
+  </details>
+</section>
+
+<section class="tiles" id="ksTiles" aria-live="polite"></section>
+
+<section class="main">
+  <aside class="side" aria-label="Map layers">
+    <div class="ctl">
+      <span class="lbl">Show on map</span>
+      <div class="checks">
+        <label><input type="checkbox" id="ksInactive" checked> inactive river monitors</label>
+        <label><input type="checkbox" id="ksWards" checked> wards <span class="hint">(hover for flood numbers)</span></label>
+      </div>
+    </div>
+  </aside>
+  <div id="ksMap" class="mapbox" role="region" aria-label="Map"></div>
+</section>
+
+<section class="tablewrap">
+  <div class="tablehead"><h2>Flooded wards <span id="ksWCount" class="muted"></span></h2></div>
+  <div class="scroll">
+    <table id="ksWTbl">
+      <thead><tr><th>district</th><th>palika</th><th class="num">ward</th><th class="num">share flooded</th><th class="num">share ≥ 0.5 m</th><th class="num">mean depth (m)</th><th class="num">max depth (m)</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<section class="tablewrap">
+  <div class="tablehead"><h2>River monitors <span id="ksCount" class="muted"></span></h2></div>
+  <div class="scroll">
+    <table id="ksTbl">
+      <thead><tr><th>id</th><th>monitor</th><th>basin</th><th>district</th><th>palika</th><th class="num">ward</th><th>status</th><th>last reading</th><th>map</th></tr></thead>
+      <tbody></tbody>
+    </table>
+  </div>
+</section>
+
+<footer id="ksFoot"></footer>
+</div>
+</main>
+
 <!-- ===== Tab: River Monitors (code: tabs/river_monitors.js) ===== -->
 <main class="page" data-page="river-monitors" hidden>
 <div class="pagehead">
@@ -145,6 +227,7 @@
 <script src="gpkg.js"></script>
 <script src="theme.js"></script>
 <script src="tabs.js"></script>
+<script src="tabs/ktm_sampling.js"></script>
 <script src="tabs/river_monitors.js"></script>
 </body>
 </html>

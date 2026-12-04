@@ -1,0 +1,210 @@
+{
+ "source": "JRC global river flood hazard maps (Copernicus EMS / GloFAS); licence CC BY 4.0",
+ "citation": "Baugh et al. (2024), European Commission, Joint Research Centre",
+ "url": "https://jeodpp.jrc.ec.europa.eu/ftp/jrc-opendata/CEMS-GLOFAS/flood_hazard/",
+ "version": "2.1.2",
+ "published": "2.1.2",
+ "downloaded_at": "2026-12-04T15:21:35+05:45",
+ "source_md5": "96d9897571c13260189680f0401cfc53",
+ "resolution": "3 arc-seconds (about 90 m)",
+ "units": "m",
+ "types": {
+  "R": "river flooding, no flood defences (JRC)"
+ },
+ "return_periods": [
+  10,
+  20,
+  50,
+  75,
+  100,
+  200,
+  500
+ ],
+ "classes": [
+  [
+   0.1,
+   "#c6dbef"
+  ],
+  [
+   0.5,
+   "#9ecae1"
+  ],
+  [
+   1,
+   "#6baed6"
+  ],
+  [
+   2,
+   "#3182bd"
+  ],
+  [
+   3,
+   "#08519c"
+  ],
+  [
+   5,
+   "#08306b"
+  ]
+ ],
+ "layers": [
+  {
+   "layer": "R_1in10",
+   "flood_type": "R",
+   "return_period": 10,
+   "png": "R_1in10.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in20",
+   "flood_type": "R",
+   "return_period": 20,
+   "png": "R_1in20.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in50",
+   "flood_type": "R",
+   "return_period": 50,
+   "png": "R_1in50.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in75",
+   "flood_type": "R",
+   "return_period": 75,
+   "png": "R_1in75.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in100",
+   "flood_type": "R",
+   "return_period": 100,
+   "png": "R_1in100.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in200",
+   "flood_type": "R",
+   "return_period": 200,
+   "png": "R_1in200.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  },
+  {
+   "layer": "R_1in500",
+   "flood_type": "R",
+   "return_period": 500,
+   "png": "R_1in500.png",
+   "bounds": [
+    [
+     27.393148762599896,
+     85.17791816985614
+    ],
+    [
+     27.827900000001975,
+     85.63666243468772
+    ]
+   ]
+  }
+ ],
+ "downloads": {
+  "R_1in10": {
+   "file": "ID192_N30_E80_RP10_depth.tif",
+   "downloaded_at": "2026-12-04T15:21:35+05:45",
+   "md5": "ddb21eb1598e42dc9ddc3f0cd173c973"
+  },
+  "R_1in20": {
+   "file": "ID192_N30_E80_RP20_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:01+05:45",
+   "md5": "109d7e50bb0a96bb71417422f2784035"
+  },
+  "R_1in50": {
+   "file": "ID192_N30_E80_RP50_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:10+05:45",
+   "md5": "ce156aa100bdf57c1b9fd353d28548ae"
+  },
+  "R_1in75": {
+   "file": "ID192_N30_E80_RP75_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:16+05:45",
+   "md5": "ee7f1ad1bee6d9f4beedb6a4db4fc06e"
+  },
+  "R_1in100": {
+   "file": "ID192_N30_E80_RP100_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:22+05:45",
+   "md5": "96d9897571c13260189680f0401cfc53"
+  },
+  "R_1in200": {
+   "file": "ID192_N30_E80_RP200_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:35+05:45",
+   "md5": "b798cb9d5edefa44060b01115aa30083"
+  },
+  "R_1in500": {
+   "file": "ID192_N30_E80_RP500_depth.tif",
+   "downloaded_at": "2026-12-04T15:22:49+05:45",
+   "md5": "28faf78868a76813ef44e99f233b48c5"
+  },
+  "permanent_water": {
+   "file": "ID192_N30_E80_permanent_water.tif",
+   "downloaded_at": "2026-12-04T15:23:47+05:45",
+   "md5": "1966ddac823996b9490c606f2b0d90bd"
+  },
+  "spurious_depth": {
+   "file": "ID192_N30_E80_spurious_depth_areas.tif",
+   "downloaded_at": "2026-12-04T15:23:49+05:45",
+   "md5": "80129e50827986c97d5b6138626d21ae"
+  }
+ }
+}

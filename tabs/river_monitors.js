@@ -17,7 +17,7 @@
   let SQL = null; // sql.js, kept for the boundary files
   // Shared Nepal boundaries live in data/nepal_map; project-specific files in data/<project folder>
   const NEPAL_MAP = "data/nepal_map/";
-  const PROJECT = "data/01_2026-10_scoping_ktm/";
+  const PROJECT = "data/2026-10_scoping_ktm/";
   // ward polygons come one file per province (nepal_wards_2026_prov1..7.gpkg); only the provinces with downstream wards are fetched
   const WARD_FILE = (prov) => NEPAL_MAP + "nepal_wards_2026_prov" + prov + ".gpkg";
   const NEED = [PROJECT + "02_rivers_hydrorivers.gpkg", PROJECT + "03_monitors_bipad.csv", PROJECT + "04_markets_osm.csv", PROJECT + "05_downstream_wards.csv"];

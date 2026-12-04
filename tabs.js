@@ -10,6 +10,8 @@
 (function () {
   "use strict";
   const TABS = [
+    // the first live tab opens by default
+    { id: "ktm-sampling", title: "Kathmandu Sampling", subs: [] },
     { id: "river-monitors", title: "River Monitors", subs: [] },
     // example with sub-tabs: { id: "firms", title: "Firms", subs: [{ id: "survey", title: "Survey" }, { id: "map", title: "Map" }] },
     // example of an archived tab: { id: "old-work", title: "Old work", subs: [], archived: true },

@@ -61,7 +61,7 @@ input[type=number], input[type=search], select { font: inherit; color: var(--ink
 .wardtip { font-size: 12px; line-height: 1.4; }
 
 .main { margin: 10px 20px; }
-#map { height: 600px; border-radius: var(--radius); border: 1px solid var(--line); }
+#map, #ksMap { height: 600px; border-radius: var(--radius); border: 1px solid var(--line); }
 .mapsel { background: var(--panel); color: var(--ink); padding: 8px 10px; border-radius: 6px; box-shadow: var(--shadow);
   font-size: 13px; max-width: 320px; }
 .mapsel .muted { font-size: 12px; }
@@ -89,7 +89,7 @@ footer code { font-size: 11px; }
 .monsq.sel { border: 2px solid #1c2430; }
 
 @media (max-width: 900px) {
-  #map { height: 460px; }
+  #map, #ksMap { height: 460px; }
   .controls, .tiles, .main, .tablewrap, footer { margin-left: 16px; margin-right: 16px; }
   .ctl { min-width: 0; width: 100%; }
   .pair input[type=range] { flex: 1; }
@@ -170,3 +170,5 @@ input[type=number], input[type=search], select { background: var(--field); }
 .archive-menu a { display: block; padding: 6px 10px; border: 0; margin: 0; border-radius: 6px; }
 .archive-menu a:hover { background: var(--sand); }
 .archive-menu .muted { display: block; padding: 6px 10px; font-size: 13px; }
+/* flood images: show the 90 m / 250 m cells as they are, not smoothed */
+.floodimg { image-rendering: pixelated; }

@@ -8,21 +8,44 @@ Read this file first. It is the shared context and memory for anyone working on 
 - **Live site:** https://iengovlab.github.io/FF-Dashboard/ (GitHub Pages for now; Cloudflare Pages is the plan, see Hosting below).
 
 ## Working rules
+- **AI agents: first read `AI ACCESS.txt` at the top of the Nepal_Floods folder, and work only inside the files and folders listed there.** Ask the project lead before adding to it; never remove entries.
 - Use relative paths only, so everything runs on any device.
-- Keep code and data apart as usual at IEN (`1_do\` scripts, `2_raw\` outputs, `5_documentation\` notes). Exception: `data\nepal_map\` keeps its scripts next to the files they build, so it can be reused as is.
+- The full way of working (folders, script naming, caching, documentation) is in `1_do\README.md`.
+- Keep code and data apart as usual at IEN (`1_do\` scripts, `2_raw\` raw outputs, `4_clean\` clean outputs, `5_documentation\` notes). Exception: `data\nepal_map\` keeps its scripts next to the files they build, so it can be reused as is.
 - Name each script exactly like the file it writes, and keep every data file reproducible from its script and saved raw inputs.
 - Keep every file in the repo under 25 MB (Cloudflare Pages limit); split large files, as the wards are split by province.
 - Leave no temporary or helper files behind.
 - Do not push to GitHub without the project lead's OK; show the git commands first.
 
+## 1_sampling: Kathmandu Valley sampling (current work, default tab)
+
+Goal: build the sampling frame for the Kathmandu Valley. Study area (set on 2026-12-04): Kathmandu, Lalitpur and Bhaktapur districts, plus Banepa, Dhulikhel and Panauti municipalities in Kavrepalanchok (285 wards in 24 palikas, 1,160 km²).
+
+Folders (relative to the Nepal_Floods folder):
+- Scripts: `1_do\1_sampling\` (run in number order with `uv run <script>`)
+- Raw outputs: `2_raw\1_sampling\`. Downloads are kept in `_source\` (on disk only) and every download is logged in `_source\download_log.csv` (time, file, size, MD5, URL, script); scripts stop if a saved download no longer matches its logged MD5.
+- Clean outputs: `4_clean\1_sampling\`; dashboard copies in `00_dashboard\data\1_sampling\` (each script writes all three; the dashboard gets map images instead of GeoTIFFs)
+
+| # | Script → output | Source | What it does |
+|---|---|---|---|
+| 00 | `00_study_area_ktm.py` → `00_study_area_ktm.gpkg` | `data\nepal_map\nepal_wards_2026_prov3.gpkg` | The study area, defined once: wards (with `area_group` = valley / banepa_panauti_dhulikhel), palikas and outline. Every later script and the tab read it. |
+| 01 | `01_monitors_bipad_ktm.py` → `01_monitors_bipad_ktm.csv` | BIPAD API `/api/v1/river-stations/` | BIPAD river stations placed in study-area wards by point-in-polygon (nearest ward within 200 m otherwise). `active_2d` = 1 if the last reading is within 48 h of the snapshot. Snapshot 2026-12-04 14:49 (Nepal time): 18 stations, 14 active. |
+| 02 | `02_flood_fathom_ktm.py` → `02_flood_fathom_ktm.csv` + `02_flood_fathom_ktm\*.tif` | METEOR Nepal flood hazard maps, modelled by Fathom (published 2019-03-06, ODbL; `npl-flood.zip` from maps.meteor-project.org) | 30 depth layers (3 arc-sec, ~90 m; depth 0.1 to 5 m): river with defences (FD), river without defences (FU), rainfall (P), each for 1-in-5 to 1-in-1000 years. Clipped to the area; per ward and layer: share of 90 m cells (by cell centre) with depth ≥ 0.1, ≥ 0.15, ≥ 0.5 m, mean depth where wet, max depth. |
+| 03 | `03_flood_jrc_ktm.py` → `03_flood_jrc_ktm.csv` + `03_flood_jrc_ktm\*.tif` | JRC global river flood hazard maps v2.1.2 (Copernicus EMS / GloFAS; Baugh et al. 2024; CC BY 4.0), tile ID192 N30_E80 | River flood depth without defences, 1-in-10 to 1-in-500 years (~90 m), plus permanent water and JRC's "spurious depth" mask; same ward summary plus `perm_water_share`, `spurious_share`. Depths above 10 m in the valley sit mostly in spurious areas. |
+| 04 | `04_flood_gfd_ktm.py` → `04_flood_gfd_ktm.csv` + `04_flood_gfd_ktm\*.tif` | Global Flood Database v1, 2000-2018 (Tellman et al. 2021, Nature; bucket `gfd_v1_4`) | Reads the extent of all 913 events, downloads the 70 that cover the area (about 2 GB, in `_source\gfd\`), and summarises the observed flooded share (MODIS, 250 m, permanent water excluded) per ward and event. 19 events show some flooding in the area. MODIS misses most short local floods, so "no observed flood" is not "no risk". |
+
+Defining high flood risk: the usual threshold is the 1-in-100 year flood zone (1% chance a year; as in US FEMA zones and the Fathom and JRC literature), often with a minimum depth (for example 0.15 m or 0.5 m) to ignore very shallow water. To be checked against the papers we cite.
+
+Dashboard tab: "Kathmandu Sampling" (`tabs\ktm_sampling.js`), first in `TABS` so it opens by default. It loads the study-area file, the monitors and the three flood summaries; a flood image loads only when it is picked. Controls: "Flood map" (Fathom river with/without defences, Fathom rainfall, JRC river, observed floods) and a second box (return period, or flood event). Hovering a ward shows its flood numbers; a table ranks the wards. The footer shows every download date. The River Monitors tab loads nothing until it is opened.
+
 ## 2026-10 scoping: station mapping
 
 Goal: list BIPAD river and rain monitoring stations, then, for each river station, list the wards downstream along the river with the along-river distance and the markets in each ward.
 
-Folders (under `C:\Users\Anubhav\Dropbox\Nepal_Floods\2_Data`):
-- Documentation: `5_documentation\01_2026-10_scoping_ktm\` (this file, `AGENTS.md`, is in its `00_dashboard\`)
-- Scripts: `1_do\01_2026-10_scoping_ktm\` (each `.py` is named exactly like the file it writes; run in number order with `uv run <script>`)
-- Outputs: `2_raw\01_2026-10_scoping_ktm\` (downloaded sources cached in `_source\`)
+Folders (relative to the Nepal_Floods folder):
+- Documentation: `5_documentation\` (the dashboard and this file, `AGENTS.md`, in `00_dashboard\`; spot checks in `spotchecks\`)
+- Scripts: `1_do\2026-10_scoping_ktm\` (each `.py` is named exactly like the file it writes; run in number order with `uv run <script>`)
+- Outputs: `2_raw\2026-10_scoping_ktm\` (downloaded sources cached in `_source\`)
 - Codes: `2_raw\00_crosswalk\master_crosswalk_prov_dist_mun.xlsx` (read only)
 
 Every output carries `district_code` (3-digit), `muni_code` (5-digit = crosswalk `municipality_code`) and `ward_code` = muni_code × 100 + ward no. (for example 1010501).
@@ -63,7 +86,7 @@ This section is the hand-over guide for the dashboard in `00_dashboard\` (this f
 | `serve.js` | Local preview server only (not used online). |
 | `assets\` | IEN logos and fonts, copied from `Nepal_IEN\0_admin\9_logos_letterhead` (see its README). |
 | `data\nepal_map\` | Shared Nepal boundaries with IEN codes (ward, municipality, district, province, country) and the scripts that build them. See its README. |
-| `data\<project folder>\` | Data for one piece of work, e.g. `data\01_2026-10_scoping_ktm\` for this scoping. Each has a README saying where its files are created. |
+| `data\<project folder>\` | Data for one piece of work, e.g. `data\2026-10_scoping_ktm\` for this scoping. Each has a README saying where its files are created. |
 
 ### Adding a new piece of work (a new tab)
 1. Put its data in a new `data\<project folder>\` with a short README on where the files come from. Reuse `data\nepal_map\` for boundaries instead of copying them.
@@ -90,13 +113,17 @@ Today the site is served by GitHub Pages from the `main` branch: https://iengovl
 4. Keep every file under 25 MB (Cloudflare Pages limit; GitHub also warns above 50 MB). This is why the ward boundaries are split into one file per province (`nepal_wards_2026_prov1.gpkg` to `_prov7.gpkg`, 6 to 9 MB each); the largest file today is `nepal_muni_2026.gpkg` at about 18 MB. Split any new large file the same way.
 5. In the IEN GitHub account, add each team member under the repository's Settings > Collaborators.
 
-## Files in `5_documentation\01_2026-10_scoping_ktm\`
+## Files in `5_documentation\`
 
 | File | Content |
 |---|---|
-| `00_dashboard\` | Interactive map dashboard of the outputs, and this file (`index.html`, with its own copy of the data: 01 as `00_dashboard\data\nepal_map\nepal_wards_2026_prov1.gpkg` to `_prov7.gpkg` (one per province), shared across dashboards and rebuilt by `nepal_wards_2026.py` next to them; 02–05 in `00_dashboard\data\01_2026-10_scoping_ktm\`). View it online through Cloudflare Pages (see the dashboard section above), or locally with `node serve.js`. The code is hosted in the IEN GitHub account at https://github.com/iengovlab/FF-Dashboard; accounts with access to that repo can push changes. |
+| `00_dashboard\` | Interactive map dashboard of the outputs, and this file (`index.html`, with its own copy of the data: 01 as `00_dashboard\data\nepal_map\nepal_wards_2026_prov1.gpkg` to `_prov7.gpkg` (one per province), shared across dashboards and rebuilt by `nepal_wards_2026.py` next to them; 02–05 in `00_dashboard\data\2026-10_scoping_ktm\`). View it online through Cloudflare Pages (see the dashboard section above), or locally with `node serve.js`. The code is hosted in the IEN GitHub account at https://github.com/iengovlab/FF-Dashboard; accounts with access to that repo can push changes. |
+| `spotchecks\` | Independent checks of the scoping outputs 01 to 05 (outside the repo). Start with `spotchecks\01_spotchecks_overview.md`. |
 
 ## Change log
 Newest first. Add a line for every change that matters to the next person.
-- 2026-11-18: Dashboard reorganised: folder renamed `00_dashboard\`; shared Nepal boundaries in `data\nepal_map\` (ward, municipality, district, province, country; wards split by province; scripts pinned and rebuild verified); scoping data in `data\01_2026-10_scoping_ktm\`; tabs with an Archived dropdown; IEN theme with logo, Montserrat and a dark mode; data loads only for open tabs. This file renamed from `01_workflow_overview.md` to `AGENTS.md`; spot checks documented separately in `..\spotchecks\01_spotchecks_overview.md`.
+- 2026-12-04: Kathmandu Sampling study area changed to Kathmandu, Lalitpur, Bhaktapur + Banepa, Dhulikhel, Panauti (`00_study_area_ktm.py`); monitors rerun on the same BIPAD snapshot (18). Flood maps added from Fathom/METEOR (`02_`), JRC v2.1.2 (`03_`) and the Global Flood Database (`04_`), with a download log (`_source\download_log.csv`) and flood selectors on the tab.
+- 2026-12-04: New work `1_sampling` (Kathmandu Valley): folders in `1_do\`, `2_raw\`, `4_clean\` and `data\`; script `01_monitors_bipad_ktm.py` (BIPAD river monitors in Kathmandu, Lalitpur, Bhaktapur and Kavrepalanchok: 21); new default tab "Kathmandu Sampling". Scoping folders renamed from `01_2026-10_scoping_ktm` to `2026-10_scoping_ktm` everywhere (scripts, data, docs). Way of working written up in `1_do\README.md`; `AI ACCESS.txt` rule added to the working rules.
+- 2026-12-04: `00_dashboard\` and `spotchecks\` moved up from `5_documentation\01_2026-10_scoping_ktm\` to `5_documentation\`; paths in this file and in `spotchecks\02_spot_check_05.py` updated.
+- 2026-11-18: Dashboard reorganised: folder renamed `00_dashboard\`; shared Nepal boundaries in `data\nepal_map\` (ward, municipality, district, province, country; wards split by province; scripts pinned and rebuild verified); scoping data in `data\2026-10_scoping_ktm\`; tabs with an Archived dropdown; IEN theme with logo, Montserrat and a dark mode; data loads only for open tabs. This file renamed from `01_workflow_overview.md` to `AGENTS.md`; spot checks documented separately in `..\spotchecks\01_spotchecks_overview.md`.
 - 2026-10: Scoping pipeline 01 to 05 and the first dashboard.
